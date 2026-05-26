@@ -178,7 +178,7 @@
         <tr><td><span class="method get">GET</span></td><td><code>/api/reports/{quarterly|monthly-trends}</code></td><td>Aggregations</td><td>—</td></tr>
         <tr><td><span class="method post">POST</span></td><td><code>/api/tasks</code></td><td>Create task</td><td>—</td></tr>
         <tr><td><span class="method patch">PATCH</span></td><td><code>/api/tasks/{id}</code></td><td>Update task</td><td>—</td></tr>
-        <tr><td><span class="method del">DEL</span></td><td><code>/api/tasks/{id}</code></td><td>Delete task</td><td>—</td></tr>
+        <tr><td><span class="method del">DELETE</span></td><td><code>/api/tasks/{id}</code></td><td>Delete task</td><td>—</td></tr>
         <tr><td><span class="method post">POST</span></td><td><code>/api/purchase-orders</code></td><td>Create PO</td><td>—</td></tr>
       </tbody>
     </table>
@@ -190,11 +190,12 @@
   <div class="layer">
     <div class="layer-head">
       <span class="title">Domain &amp; Data Loader</span>
-      <span class="port">server/mock_data.py</span>
+      <span class="port">server/main.py (+ server/mock_data.py for data load)</span>
     </div>
     <div class="grid">
       <div class="chip"><span class="name">load_data()</span><span class="desc">Reads JSON at startup into module-level dicts</span></div>
-      <div class="chip"><span class="name">apply_filters()</span><span class="desc">In-memory filter by warehouse/category/status/month</span></div>
+      <div class="chip"><span class="name">apply_filters()</span><span class="desc">In-memory filter by warehouse/category/status</span></div>
+      <div class="chip"><span class="name">filter_by_month()</span><span class="desc">Applies month/quarter filtering on orders</span></div>
       <div class="chip"><span class="name">Pydantic models</span><span class="desc">Validate &amp; serialize request/response shapes</span></div>
     </div>
   </div>

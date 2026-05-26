@@ -10,6 +10,14 @@ export default {
     subtitle: '在庫管理システム'
   },
 
+  // Sidebar collapse/expand control
+  sidebar: {
+    expand: '展開',
+    collapse: '折りたたむ',
+    expandAria: 'サイドバーを展開',
+    collapseAria: 'サイドバーを折りたたむ'
+  },
+
   // Dashboard
   dashboard: {
     title: '概要',

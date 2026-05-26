@@ -15,6 +15,7 @@
           :key="r.path"
           :to="r.path"
           :title="r.label"
+          :aria-label="r.label"
           :class="{ active: $route.path === r.path }"
         >
           <span class="nav-icon" v-html="r.icon" />
@@ -25,7 +26,7 @@
       <button
         class="collapse-toggle"
         type="button"
-        :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+        :aria-label="collapsed ? t('sidebar.expandAria') : t('sidebar.collapseAria')"
         @click="toggle"
       >
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
@@ -33,7 +34,7 @@
              stroke-linecap="round" stroke-linejoin="round">
           <polyline :points="collapsed ? '9 18 15 12 9 6' : '15 18 9 12 15 6'" />
         </svg>
-        <span class="nav-label">{{ collapsed ? 'Expand' : 'Collapse' }}</span>
+        <span class="nav-label">{{ collapsed ? t('sidebar.expand') : t('sidebar.collapse') }}</span>
       </button>
     </aside>
 
