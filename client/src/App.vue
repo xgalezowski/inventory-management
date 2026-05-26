@@ -75,18 +75,7 @@ import Topbar from './components/Topbar.vue'
 import ProfileDetailsModal from './components/ProfileDetailsModal.vue'
 import TasksModal from './components/TasksModal.vue'
 import { useSidebar } from './composables/useSidebar'
-
-// Inline SVG icons (24x24 viewBox, currentColor stroke 1.5) — feather-style.
-// Kept as string constants so they can ride along with the nav array and
-// stay rendered via v-html, avoiding a per-icon component wrapper.
-const ICONS = {
-  grid: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
-  box: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
-  clipboard: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a2 2 0 0 1 2 2v2H7V4a2 2 0 0 1 2-2z"/><rect x="5" y="4" width="14" height="18" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>',
-  dollar: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
-  trending: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
-  chart: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'
-}
+import { ROUTES, ICONS } from './routeConfig'
 
 export default {
   name: 'App',
@@ -104,17 +93,13 @@ export default {
     const showTasks = ref(false)
     const apiTasks = ref([])
 
-    // Sidebar nav array — single source of truth. Mirrors TITLE_KEYS in Topbar.vue.
-    // Labels resolved as computed so locale switches update reactively.
-    const navRoutes = computed(() => [
-      { path: '/', label: t('nav.overview'), icon: ICONS.grid },
-      { path: '/inventory', label: t('nav.inventory'), icon: ICONS.box },
-      { path: '/orders', label: t('nav.orders'), icon: ICONS.clipboard },
-      { path: '/spending', label: t('nav.finance'), icon: ICONS.dollar },
-      { path: '/demand', label: t('nav.demandForecast'), icon: ICONS.trending },
-      // /reports has no i18n key — preserve original hardcoded label
-      { path: '/reports', label: 'Reports', icon: ICONS.chart }
-    ])
+    // Sidebar nav array — derived from shared ROUTES config. Labels resolved
+    // as computed so locale switches update reactively.
+    const navRoutes = computed(() => ROUTES.map(r => ({
+      path: r.path,
+      icon: ICONS[r.iconKey],
+      label: r.titleKey ? t(r.titleKey) : r.fallbackLabel
+    })))
 
     // Merge mock tasks from currentUser with API tasks
     const tasks = computed(() => {

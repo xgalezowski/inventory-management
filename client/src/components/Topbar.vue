@@ -17,18 +17,15 @@ import { useRoute } from 'vue-router'
 import { useI18n } from '../composables/useI18n'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import ProfileMenu from './ProfileMenu.vue'
+import { ROUTES } from '../routeConfig'
 
-// Route path → i18n key map. Mirrors the sidebar nav array in App.vue.
-// NOTE: /reports has no i18n key in the locales (intentional in this demo —
-// see the Workshop Expert Challenge). We surface a hardcoded fallback so the
-// title is never blank.
-const TITLE_KEYS = {
-  '/': 'nav.overview',
-  '/inventory': 'nav.inventory',
-  '/orders': 'nav.orders',
-  '/spending': 'nav.finance',
-  '/demand': 'nav.demandForecast'
-}
+// Route path → i18n key map — derived from shared ROUTES config so it stays
+// in sync automatically when routes are added or removed.
+// NOTE: /reports has no titleKey (intentional in this demo) — we fall back to
+// fallbackLabel so the topbar title is never blank.
+const TITLE_KEYS = Object.fromEntries(
+  ROUTES.filter(r => r.titleKey).map(r => [r.path, r.titleKey])
+)
 
 export default {
   name: 'Topbar',
@@ -41,9 +38,9 @@ export default {
     const pageTitle = computed(() => {
       const key = TITLE_KEYS[route.path]
       if (key) return t(key)
-      // Fallback for /reports and any unmapped path
-      if (route.path === '/reports') return 'Reports'
-      return ''
+      // Fallback: look up fallbackLabel from ROUTES (e.g. /reports)
+      const route_ = ROUTES.find(r => r.path === route.path)
+      return route_?.fallbackLabel ?? ''
     })
 
     return { pageTitle }
