@@ -10,6 +10,14 @@ export default {
     subtitle: 'Inventory Management System'
   },
 
+  // Sidebar collapse/expand control
+  sidebar: {
+    expand: 'Expand',
+    collapse: 'Collapse',
+    expandAria: 'Expand sidebar',
+    collapseAria: 'Collapse sidebar'
+  },
+
   // Dashboard
   dashboard: {
     title: 'Overview',
